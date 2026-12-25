@@ -38,55 +38,56 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --shadow-elegant: 0 20px 60px -20px color-mix(in oklab, var(--primary) 25%, transparent);
-  --shadow-soft: 0 8px 30px -8px color-mix(in oklab, var(--primary) 15%, transparent);
-  --shadow-gold: 0 10px 40px -12px color-mix(in oklab, var(--gold) 40%, transparent);
+  --shadow-elegant: 0 18px 48px -18px rgba(20, 32, 58, 0.12), 0 2px 8px -2px rgba(20, 32, 58, 0.05);
+  --shadow-soft: 0 6px 24px -8px rgba(20, 32, 58, 0.07), 0 1px 3px rgba(20, 32, 58, 0.04);
+  --shadow-gold: 0 12px 32px -12px rgba(180, 123, 43, 0.25);
 
   --gradient-hero: linear-gradient(
-    135deg,
-    oklch(0.98 0.02 250) 0%,
-    oklch(0.96 0.04 240) 50%,
-    oklch(0.99 0.03 60) 100%
+    180deg,
+    #ffffff 0%,
+    #faf9f6 65%,
+    #f5f2eb 100%
   );
-  --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-glow));
-  --gradient-gold: linear-gradient(135deg, oklch(0.78 0.13 75), oklch(0.88 0.11 90));
+  --gradient-primary: linear-gradient(135deg, #162b4d, #27487e);
+  --gradient-gold: linear-gradient(135deg, #9d661a, #c88b2e);
 }
 
 :root {
   --radius: 0.875rem;
 
-  --background: oklch(0.99 0.005 90);
-  --foreground: oklch(0.18 0.03 260);
+  /* Warm alabaster paper — pure light editorial canvas */
+  --background: #faf9f6;
+  --foreground: #141923;
 
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.18 0.03 260);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0.03 260);
+  --card: #ffffff;
+  --card-foreground: #141923;
+  --popover: #ffffff;
+  --popover-foreground: #141923;
 
-  /* Deep navy — trustworthy academic tone */
-  --primary: oklch(0.28 0.08 260);
-  --primary-foreground: oklch(0.99 0.005 90);
-  --primary-glow: oklch(0.45 0.14 265);
+  /* Deep Oxford navy */
+  --primary: #183153;
+  --primary-foreground: #ffffff;
+  --primary-glow: #2a528a;
 
-  --secondary: oklch(0.96 0.01 250);
-  --secondary-foreground: oklch(0.22 0.05 260);
+  --secondary: #f3f1ec;
+  --secondary-foreground: #183153;
 
-  --muted: oklch(0.96 0.008 250);
-  --muted-foreground: oklch(0.48 0.03 260);
+  --muted: #f4f2ed;
+  --muted-foreground: #5b6475;
 
-  --accent: oklch(0.94 0.03 250);
-  --accent-foreground: oklch(0.28 0.08 260);
+  --accent: #eef2f7;
+  --accent-foreground: #183153;
 
-  /* Warm gold — premium accent */
-  --gold: oklch(0.78 0.13 75);
-  --gold-foreground: oklch(0.2 0.04 60);
+  /* Burnished amber-gold */
+  --gold: #b47b2b;
+  --gold-foreground: #ffffff;
 
-  --destructive: oklch(0.6 0.22 27);
-  --destructive-foreground: oklch(0.99 0 0);
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
 
-  --border: oklch(0.92 0.01 250);
-  --input: oklch(0.94 0.01 250);
-  --ring: oklch(0.45 0.14 265);
+  --border: #e6e3db;
+  --input: #eceae3;
+  --ring: #2a528a;
 }
 
 @layer base {
@@ -96,6 +97,7 @@
 
   html {
     scroll-behavior: smooth;
+    color-scheme: light;
   }
 
   body {
@@ -126,4 +128,11 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+@utility bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(24, 49, 83, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 49, 83, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
 }
